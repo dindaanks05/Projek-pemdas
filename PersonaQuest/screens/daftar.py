@@ -14,105 +14,135 @@ class Daftar(MDScreen):
 
     def submit(self):
         username = self.ids.username.text
-        email = self.ids.email.text
+        email = self.ids.email.text.strip().lower()
         nohp = self.ids.nohp.text
         password = self.ids.password.text
         passconf = self.ids.passconf.text
+        print("DEBUG: input =", username, email)
+
+        # cek form kosong
+        if not (username and email and nohp and password and passconf):
+            print("DEBUG: gagal - ada yang kosong")
+            self.dialog = MDDialog(
+                text="Data diri tidak boleh kosong! Untuk mengulangi klik di luar box.",
+                radius=[20, 7, 20, 7],
+            )
+            self.dialog.open()
+            return
         
-        if not len(username and email and password and passconf and nohp) < 1:
-            #koneksi ke database
+            # cek panjang username 3-12 karakter
+        if len(username) < 3 or len(username) > 12:
+            print("DEBUG: gagal - username panjangnya tidak valid")
+            self.dialog = MDDialog(
+                text="Username harus 3-12 karakter, untuk mengulangi klik di luar box.",
+                radius=[20, 7, 20, 7],
+            )
+            self.dialog.open()
+            return
+
+        # cek panjang password (kurang dari 8 -> error)
+        if len(password) < 8:
+            print("DEBUG: gagal - password kependekan")
+            self.dialog = MDDialog(
+                text="Password terlalu pendek minimal 8 karakter, untuk mengulangi klik di luar box",
+                radius=[20, 7, 20, 7],
+            )
+            self.dialog.open()
+            return
+        
+        if password != passconf:
+            print("DEBUG: gagal - password kependekan")
+            self.dialog = MDDialog(
+                text="Password harus sama dengan konfirmasi password, untuk mengulangi klik di luar box.",
+                radius=[20, 7, 20, 7],
+            )
+            self.dialog.open()
+            return
+
+        # koneksi database
+        conn = None
+        try:
+            print("DEBUG: buka koneksi DB")
             conn = sqlite3.connect('C:/Users/YOGA/OneDrive/Documents/SQLite/PersonaQuest.db')
             c = conn.cursor()
             c.execute("""
-            CREATE TABLE IF NOT EXISTS member(
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                username TEXT NOT NULL UNIQUE,
-                email TEXT NOT NULL,
-                nohp TEXT NOT NULL,
-                password BLOB NOT NULL
-            )
+                CREATE TABLE IF NOT EXISTS member(
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    username TEXT NOT NULL UNIQUE,
+                    email TEXT NOT NULL,
+                    nohp TEXT NOT NULL,
+                    password BLOB NOT NULL
+                )
             """)
             conn.commit()
-            #select database
-            c.execute("SELECT * FROM member")
-            db = c.fetchall()
-            z = []
-            #mencari data di database lalu simpan di variabel z
-            for user in db:
-                a = (user[1])
-                z.append(a)
-            
-            
-            #parameter password min 8 karakter
-            if len(password)<=8:
-                conn = sqlite3.connect('C:/Users/YOGA/OneDrive/Documents/SQLite/PersonaQuest.db')
-                if not username == None:
-                    #parameter username min 3 karakter
-                    if len (username)<3:
-                        print()
-                        self.dialog = MDDialog(
-                            text = "Username minimal 3 karakter, untuk mengulangi klik di luar box",
-                            radius =  [20, 7, 20, 7]
-                            )
-                        self.dialog.open()
-                    #jika username ada di dalam database
-                    elif username in z:
-                        print()
-                        self.dialog = MDDialog(
-                            text="Username sudah terdaftar, untuk mengulangi klik diluar box",
-                            radius=[20, 7, 20, 7]
-                            )
-                        self.dialog.open()
-                    #parameter password dan konfirmasi password
-                    else:
-                        if password == passconf:
-                            password = password.encode('utf-8')
-                            #enskripsi password
-                            password = bcrypt.hashpw(password, bcrypt.gensalt())
 
-                            conn = sqlite3.connect('C:/Users/YOGA/OneDrive/Documents/SQLite/PersonaQuest.db')
-                            c = conn.cursor()
-                            c.execute("INSERT INTO member(username, email, nohp, password)" 
-                            "VALUES(:username, :email, :nohp, :password)",
-                            {
-                                'username': username,
-                                'email': email, 
-                                'nohp': nohp,
-                                'password': password
-                            })
-                            conn.commit()
-                            conn.close()
-                            print()
-                            #jika berhasil insert atau daftar
-                            self.dialog = MDDialog(
-                                title = "S E L A M A T",
-                                text = "Kamu telah terdaftar, silahkan login di halaman utama.",
-                                radius = [20, 7, 20, 7]
-                                )
-                            self.dialog.open()
-
-                        else:
-                        #notif jika password berbeda dengan konfirmasi password
-                            print()
-                            self.dialog = MDDialog(
-                                text = "Password harus sama dengan konfirmasi password, untuk mengulangi klik di luar box.",
-                                radius = [20, 7, 20, 7]
-                                )
-                            self.dialog.open()
-            else:
-            #notif jika password kurang dari 8 karakter 
-                print()
+            # cek username sdh ada
+            print("DEBUG: cek username duplikat")
+            c.execute("SELECT username FROM member WHERE username = ?", (username,))
+            existing = c.fetchone()
+            if existing:
+                print("DEBUG: gagal - username sudah ada")
                 self.dialog = MDDialog(
-                    text="Password terlalu pendek minimal 8 karakter, untuk mengulangi klik di luar box",
+                    text="Username sudah terdaftar, untuk mengulangi klik di luar box",
                     radius=[20, 7, 20, 7],
-                    )
+                )
                 self.dialog.open()
-        else:
+                return
+
+            # simpan user baru
+            print("DEBUG: insert user baru")
+            hashed = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
+            c.execute(
+                "INSERT INTO member(username, email, nohp, password) VALUES (?, ?, ?, ?)",
+                (username, email, nohp, hashed),
+            )
+            conn.commit()
+            print("DEBUG: insert berhasil")
+
             self.dialog = MDDialog(
-                text = "Data diri tidak boleh kosong! Untuk mengulangi klik di luar box.",
-                radius = [20, 7, 20, 7]
+                title="S E L A M A T",
+                text="Kamu telah terdaftar, silahkan login di halaman utama.",
+                radius=[20, 7, 20, 7],
             )
             self.dialog.open()
 
-        return
-    
+        except Exception as e:
+            print("Error saat daftar:", e)
+        finally:
+            if conn:
+                conn.close()
+
+        #if username in z:
+        #    self.dialog = MDDialog(
+        #        text="Username sudah terdaftar, untuk mengulangi klik di luar box",
+        #        radius=[20, 7, 20, 7],
+        #    )
+        #    self.dialog.open()
+        #    conn.close()
+        #    return
+
+        # cek password == konfirmasi
+        #if password != passconf:
+        #    self.dialog = MDDialog(
+        #        text="Password harus sama dengan konfirmasi password, untuk mengulangi klik di luar box.",
+        #        radius=[20, 7, 20, 7],
+        #    )
+        #    self.dialog.open()
+        #    conn.close()
+        #    return
+
+        # jika semua valid -> hash dan simpan
+        #hashed = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt())
+        #c.execute(
+        #    "INSERT INTO member(username, email, nohp, password) VALUES (?, ?, ?, ?)",
+        #    (username, email, nohp, hashed),
+        #)
+        #conn.commit()
+        #conn.close()
+
+        #self.dialog = MDDialog(
+        #    title="S E L A M A T",
+        #    text="Kamu telah terdaftar, silahkan login di halaman utama.",
+        #    radius=[20, 7, 20, 7],
+        #)
+        #self.dialog.open()

@@ -13,55 +13,59 @@ class Hallog(MDScreen):
         super().__init__(**kwargs)
 
     def loginAcc(self):
-        email = self.ids.email.text
+        email = self.ids.email.text.strip().lower()
         password = self.ids.password.text
+        print("DEBUG loginAcc:", email)
 
-        if not len(email or password) < 1:
+        # cek input kosong
+        if not (email and password):
+            print("DEBUG: gagal - kosong")
+            self.dialog = MDDialog(
+                text="Password dan email tidak boleh kosong! Untuk mengulangi klik di luar box.",
+                radius=[20, 7, 20, 7],
+            )
+            self.dialog.open()
+            return
+        
+        conn = None
+        try:
+            # ambil data user berdasarkan email
             conn = sqlite3.connect('C:/Users/YOGA/OneDrive/Documents/SQLite/PersonaQuest.db')
             c = conn.cursor()
-            c.execute("SELECT username, email, password FROM member")
-            rows = c.fetchall()
-            conn.close()
-
-            userdata = {email: (username, hashed_pw) for (username, email, hashed_pw) in rows}
-
-            #l = []  
-            #n = []  
-
-            #for user in db:
-            #    a = user[1]  
-            #    z = user[2]  
-            #    l.append(a)
-            #    n.append(z)
-            #    userdata = dict(zip(l, n))
-
-            if email in userdata:
-                nama_user, hashed_password = userdata[email]
-                if bcrypt.checkpw(password.encode(), hashed_password):
-                    print("Berhasil login!")
-
-                    app = MDApp.get_running_app()
-                    app.logged_user = nama_user   
-                    self.manager.current = "beranda"
-                else:
-                    self.dialog = MDDialog(
-                        text = "Password salah! Untuk mengulangi klik di luar box.",
-                        radius = [20, 7, 20, 7]
-                    )
-                    self.dialog.open()
-                    return
-            else:
+            c.execute("SELECT username, password FROM member WHERE email = ?", (email,))
+            row = c.fetchone()
+            print("DEBUG: row =", row)
+        
+            if row is None:
+                print("DEBUG: gagal - email tidak ada")
                 self.dialog = MDDialog(
-                    text = "Maaf email tidak terdaftar! untuk mengulangi klik di luar box.",
-                    radius = [20, 7, 20, 7]
+                    text="Maaf email tidak terdaftar! untuk mengulangi klik di luar box.",
+                    radius=[20, 7, 20, 7],
                 )
                 self.dialog.open()
                 return
-        else:
-            self.dialog = MDDialog(
-                text = "Password dan email tidak boleh kosong! Untuk mengulangi klik di luar box.",
-                radius = [20, 7, 20, 7]
-            )
-            self.dialog.open()
-        return 
-    
+        
+            nama_user, hashed_password = row
+            print("DEBUG: nama_user =", nama_user)
+
+            # cek password benar
+            if not bcrypt.checkpw(password.encode('utf-8'), hashed_password):
+                print("DEBUG: gagal - password salah")
+                self.dialog = MDDialog(
+                    text="Password salah! Untuk mengulangi klik di luar box.",
+                    radius=[20, 7, 20, 7],
+                )
+                self.dialog.open()
+                return
+
+                # jika lolos semua
+            print("DEBUG: LOGIN SUKSES, pindah ke beranda")
+            app = MDApp.get_running_app()
+            app.logged_user = nama_user
+            self.manager.current = "beranda"
+
+        except Exception as e:
+            print("Error saat login:", e)
+        finally:
+            if conn:
+                conn.close()

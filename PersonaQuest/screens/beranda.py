@@ -25,7 +25,8 @@ QUOTES = [
 "Langkah kecil hari ini membawa perubahan besar esok.",
 "Kamu dilahirkan untuk menjadi apa adanya dirimu, bukan untuk menjadi sempurna.",
 "Banggalah dengan dirimu dan jangan malu dengan cara orang lain melihatmu.",
-"Kesempurnaan bukan berarti tidak memiliki kelemahan, tetapi menggunakan kelemahan itu sebagai kekuatan.",
+"""Kesempurnaan bukan berarti tidak memiliki kelemahan,
+tetapi menggunakan kelemahan itu sebagai kekuatan.""",
 ]
 
 def get_tanggal_indonesia():

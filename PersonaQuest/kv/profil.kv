@@ -1,0 +1,132 @@
+<ProfilFormScreen>:
+    md_bg_color: 0, 0, 0, 0
+
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: dp(260), dp(40), dp(80), dp(40)   # kiri sama seperti beranda
+        spacing: dp(24)
+
+        MDLabel:
+            text: "Harap Mengisi Data Diri Anda"
+            font_name: "LeagueSpartan"
+            font_size: "28sp"
+            theme_text_color: "Custom"
+            text_color: "#ffffffff"
+            halign: "center"
+            size_hint_y: None
+            height: dp(40)
+
+        Widget:
+            size_hint_y: None
+            height: dp(10)   # jarak kecil sebelum form
+
+        MDBoxLayout:
+            orientation: "vertical"
+            #size_hint_x: 0.6
+            size_hint_y: None
+            height: dp(420)
+            spacing: dp(20)
+            #color: "#ffffffff"
+
+            MDTextField:
+                id: nama
+                hint_text: "Nama Lengkap"
+                text_color_normal: 1, 1, 1, 1
+                text_color_focus: 1, 1, 1, 1
+                hint_text_color_normal: 1, 1, 1, 1
+                hint_text_color_focus: 1, 1, 1, 1
+
+            MDTextField:
+                id: jk
+                hint_text: "Jenis Kelamin"
+                text_color_normal: 1, 1, 1, 1
+                text_color_focus: 1, 1, 1, 1
+                hint_text_color_normal: 1, 1, 1, 1
+                hint_text_color_focus: 1, 1, 1, 1
+
+            MDTextField:
+                id: umur
+                hint_text: "Umur"
+                input_filter: "int"
+                text_color_normal: 1, 1, 1, 1
+                text_color_focus: 1, 1, 1, 1
+                hint_text_color_normal: 1, 1, 1, 1
+                hint_text_color_focus: 1, 1, 1, 1
+
+            MDTextField:
+                id: pekerjaan
+                hint_text: "Pekerjaan"
+                text_color_normal: 1, 1, 1, 1
+                text_color_focus: 1, 1, 1, 1
+                hint_text_color_normal: 1, 1, 1, 1
+                hint_text_color_focus: 1, 1, 1, 1
+
+            Widget:
+
+            MDRaisedButton:
+                text: "Submit"
+                size_hint_y: None
+                height: dp(50)
+                pos_hint: {"center_x": 0.5}
+                on_release:
+                    app.submit_profil(nama.text, jk.text, umur.text, pekerjaan.text)
+                    app.wm.get_screen("beranda").ids.content_manager.current = "profil_detail"
+
+<ProfilDetailScreen>:
+    md_bg_color: 0, 0, 0, 0
+
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: dp(260), dp(40), dp(40), dp(40)
+        spacing: dp(24)
+
+        MDBoxLayout:
+            orientation: "horizontal"
+            spacing: dp(24)
+
+            # Card kiri profil
+            MDCard:
+                size_hint_x: 0.30
+                md_bg_color: "#e7ebff"
+                radius: [dp(24), dp(24), dp(24), dp(24)]
+                padding: dp(24)
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(4)
+
+                    MDLabel:
+                        id: profil_nama
+                        text: app.profil_data["nama"]
+                        theme_text_color: "Custom"
+                        text_color: "#000000ff"
+                        font_name: "OpenSans"
+                        font_size: "16sp"
+                        halign: "center"
+
+                    MDLabel:
+                        text: app.profil_data["umur"] + " tahun"
+                        theme_text_color: "Custom"
+                        text_color: "#000000ff"
+                        font_name: "OpenSans"
+
+                    MDLabel:
+                        text: app.profil_data["jk"]
+                        theme_text_color: "Custom"
+                        text_color: "#000000ff"
+                        font_name: "OpenSans"
+
+                    MDLabel:
+                        text: app.profil_data["pekerjaan"]
+                        theme_text_color: "Custom"
+                        text_color: "#000000ff"
+                        font_name: "OpenSans"
+
+            # Card kanan daftar tes
+            MDCard:
+                size_hint_x: 0.55
+                md_bg_color: "#e7ebff"
+                radius: [dp(24), dp(24), dp(24), dp(24)]
+                padding: dp(24)
+
+                # ... isi list 4 tes di sini ...
