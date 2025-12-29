@@ -1,0 +1,185 @@
+#:kivy 2.1.0
+<Panduangb>:
+    MDFloatLayout:
+        md_bg_color: ("#fff9e1")
+        MDCard:
+            size_hint: 0.8, 0.7
+            pos_hint: {"center_x": 0.5, "center_y": 0.5} 
+            md_bg_color: ("#fff9e1")   
+            elevation:  2
+            FloatLayout:
+                MDBoxLayout:
+                    size_hint: 1, 0.23
+                    pos_hint: {"top": 1, "center_x": 0.5}
+                    md_bg_color: ("#4e60a6")
+                MDLabel:
+                    text: "1"
+                    halign: "center"
+                    valign: "center"
+                    size_hint: None, None
+                    size: "30dp", "30dp"
+                    font_size: "18sp"
+                    color: 1, 0.976, 0.882, 1
+                    canvas.before:
+                        Color:
+                            rgba: 0.305, 0.376, 0.651, 1
+                        Ellipse:
+                            pos: self.pos
+                            size: self.size
+                    pos_hint: {"center_x": 0.06, "center_y": 0.65}
+                MDLabel:
+                    text: "Ikuti Intuisi Pertama"
+                    halign: "center"
+                    font_size: "20sp"
+                    font_name: "TTSlabs"
+                    pos_hint: {"center_x": 0.18, "center_y": 0.65}
+                    color: ("#393941ff")
+                MDLabel:
+                    text: "Untuk mengerjakan tes ini, perlu waktu kurang lebih 10–15 menit untuk menjawab pertanyaan yang bisa mengungkap preferensi belajarmu."
+                    halign: "left"
+                    font_size: "17sp"
+                    font_name: "Glacial"
+                    pos_hint: {"center_x": 0.28, "center_y": 0.55}
+                    color: ("#302c2cff")
+                    size_hint_x: 0.4    
+                    text_size: self.width, None
+                MDLabel:
+                    text: "2"
+                    halign: "center"
+                    valign: "center"
+                    size_hint: None, None
+                    size: "30dp", "30dp"
+                    font_size: "18sp"
+                    color: 1, 0.976, 0.882, 1
+                    canvas.before:
+                        Color:
+                            rgba: 0.305, 0.376, 0.651, 1
+                        Ellipse:
+                            pos: self.pos
+                            size: self.size
+                    pos_hint: {"center_x": 0.06, "center_y": 0.37}
+                MDLabel:
+                    text: "Kejujuran adalah Kunci"
+                    halign: "center"
+                    font_size: "20sp"
+                    font_name: "TTSlabs"
+                    pos_hint: {"center_x": 0.19, "center_y": 0.37}
+                    color: ("#393941ff")
+                MDLabel:
+                    text: "Tidak ada jawaban yang benar atau salah. Jawablah dengan jujur sesuai kepribadianmu."
+                    halign: "left"
+                    font_size: "17sp"
+                    font_name: "Glacial"
+                    pos_hint: {"center_x": 0.28, "center_y": 0.30}
+                    color: ("#302c2cff")
+                    size_hint_x: 0.4    
+                    text_size: self.width, None
+                MDLabel:
+                    text: "3"
+                    halign: "center"
+                    valign: "center"
+                    size_hint: None, None
+                    size: "30dp", "30dp"
+                    font_size: "18sp"
+                    color: 1, 0.976, 0.882, 1
+                    canvas.before:
+                        Color:
+                            rgba: 0.305, 0.376, 0.651, 1
+                        Ellipse:
+                            pos: self.pos
+                            size: self.size
+                    pos_hint: {"center_x": 0.55, "center_y": 0.65}
+                MDLabel:
+                    text: "Atur Waktumu Sendiri "
+                    halign: "center"
+                    font_size: "20sp"
+                    font_name: "TTSlabs"
+                    pos_hint: {"center_x": 0.68, "center_y": 0.65}
+                    color: ("#393941ff")
+                MDLabel:
+                    text: "Kamu bebas menentukan ritme—tidak ada batasan waktu dalam mengerjakan tes ini"
+                    halign: "left"
+                    font_size: "17sp"
+                    font_name: "Glacial"
+                    pos_hint: {"center_x": 0.77, "center_y": 0.58}
+                    color: ("#302c2cff")
+                    size_hint_x: 0.4    
+                    text_size: self.width, None
+                MDLabel:
+                    text: "4"
+                    halign: "center"
+                    valign: "center"
+                    size_hint: None, None
+                    size: "30dp", "30dp"
+                    font_size: "18sp"
+                    color: 1, 0.976, 0.882, 1
+                    canvas.before:
+                        Color:
+                            rgba: 0.305, 0.376, 0.651, 1
+                        Ellipse:
+                            pos: self.pos
+                            size: self.size
+                    pos_hint: {"center_x": 0.55, "center_y": 0.37}
+                MDLabel:
+                    text: "Fokus Mengerjakan Tes"
+                    halign: "center"
+                    font_size: "20sp"
+                    font_name: "TTSlabs"
+                    pos_hint: {"center_x": 0.685, "center_y": 0.37}
+                    color: ("#393941ff")
+                MDLabel:
+                    text: "Temukan posisi senyaman mungkin dan pastikan tidak ada kegiatan lain yang sedang kamu lakukan saat menjawab tes."
+                    halign: "left"
+                    font_size: "17sp"
+                    font_name: "Glacial"
+                    pos_hint: {"center_x": 0.77, "center_y": 0.28}
+                    color: ("#302c2cff")
+                    size_hint_x: 0.4    
+                    text_size: self.width, None 
+                MDRaisedButton:
+                    text: "Mulai Tes"
+                    font_size: "18sp"
+                    font_name: "TTSlabs"
+                    size_hint: 0.05, 0.07
+                    pos_hint: {"center_x": 0.50, "center_y": 0.11}
+                    md_bg_color: ("#4e60a6")
+                    on_release:
+                        root.manager.current = "tesgb"
+                                
+        MDLabel:
+            text: "Panduan Pengerjaan Tes Gaya Belajar"
+            halign: "center"
+            font_size: "25sp"
+            font_name: "TTSlabs"
+            pos_hint: {"center_x": 0.5, "center_y": 0.79}
+            color: ("#fff9e1")
+        MDLabel:
+            text: "Tes Gaya Belajar digunakan untuk menentukan model gaya belajar yang cocok dengan karakter dan kebiasaan kamu sehari - hari."
+            halign: "center"
+            font_size: "17sp"
+            font_name: "Glacial"
+            pos_hint: {"center_x": 0.5, "center_y": 0.74}
+            color: ("#e5e7ecff")
+            size_hint_x: 0.7 
+            text_size: self.width, None
+        MDRaisedButton:
+            text: "Kembali"
+            halign: "center"
+            font_size: "17sp"
+            font_name: "Monradok"
+            size_hint: 0.07, 0.05
+            pos_hint: {"center_x": 0.04, "center_y": 0.97}
+            md_bg_color: ("#4e60a6")
+            on_release:
+                root.manager.current = "gayabel"
+        
+        
+        
+
+
+
+
+        
+            
+
+            

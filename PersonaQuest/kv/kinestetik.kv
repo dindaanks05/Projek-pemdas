@@ -1,0 +1,54 @@
+#:kivy 2.1.0
+<Kinestetik>:
+    MDFloatLayout:
+        md_bg_color: ("#fff9e1")
+        MDLabel:
+            text: "Tipe Gaya Belajar"
+            halign: "center"
+            font_size: "20sp"
+            font_name: "Monradok"
+            pos_hint: {"center_x": 0.5, "center_y": 0.95}
+            color: ("#302c2cff")
+        MDLabel:
+            text: '"KINESTETIK"'
+            halign: "center"
+            font_size: "50sp"
+            font_name: "TTSlabs"
+            pos_hint: {"center_x": 0.5, "center_y": 0.89}
+            color: ("#263261ff")
+        MDCard:
+            size_hint: 0.87 , 0.78
+            pos_hint: {"center_x": 0.5, "center_y": 0.45} 
+            md_bg_color: ("#fff9e1")   
+            radius: [25, 25, 25, 25]  
+            elevation: 1.5
+            FloatLayout:
+                Image:
+                    source:"kv/asset/foto/kinestetikgb.png"
+                    size_hint: .34 , .83
+                    pos_hint: {"center_x": 0.15, "center_y": 0.5}  
+                MDLabel:
+                    text: "Gaya belajar kinestetik merupakan gaya belajar yang mengutamakan aktivitas fisik, gerakan, serta keterlibatan langsung dalam proses pembelajaran. Individu dengan kecenderungan ini lebih mudah memahami konsep ketika mereka dapat menyentuh, memanipulasi, atau melakukan sesuatu secara praktis. Mereka cenderung belajar melalui pengalaman nyata, eksperimen, simulasi, atau aktivitas yang memungkinkan tubuh bergerak dan berinteraksi dengan lingkungan.\n\nCiri-ciri Gaya Belajar Kinestetik:\n1. Lebih mudah memahami materi melalui aktivitas fisik, praktik langsung, atau pengalaman nyata.\n2. Lebih mudah mengingat informasi ketika tubuh terlibat aktif, seperti melalui kegiatan eksperimen, permainan peran, atau simulasi.\n3. Menunjukkan ketertarikan pada aktivitas yang bersifat fisik, seperti olahraga, eksperimen laboratorium, atau kegiatan luar ruangan.\n4. Cenderung tidak nyaman duduk diam terlalu lama dan membutuhkan gerakan untuk menjaga fokus.\n\nTips Belajar untuk Individu dengan Gaya Belajar Kinestetik:\na. Melibatkan praktik langsung dalam proses belajar, seperti eksperimen, simulasi, atau percobaan sederhana untuk membantu memahami konsep secara konkret.\nb. Menggunakan gerakan tubuh saat belajar, misalnya berjalan sambil menghafal, berdiri ketika membaca, atau menggunakan alat peraga untuk memperkuat pemahaman.\nc. Memanfaatkan benda nyata atau alat bantu fisik, seperti kartu belajar, objek tiga dimensi, atau peralatan praktikum untuk memperjelas informasi."
+                    halign: "left"
+                    font_size: "18sp"
+                    font_name: "Glacial"
+                    pos_hint: {"center_x": 0.63, "center_y": 0.5}
+                    color: ("#302c2cff")
+                    size_hint_x: 0.65    
+                    text_size: self.width, None
+        MDRaisedButton:
+            text: "Kembali"
+            halign: "center"
+            font_size: "17sp"
+            font_name: "Monradok"
+            size_hint: 0.07, 0.05
+            pos_hint: {"center_x": 0.04, "center_y": 0.97}
+            md_bg_color: ("#4e60a6")
+            on_release:
+                root.manager.current = "gayabel"
+                
+
+
+
+
+                    

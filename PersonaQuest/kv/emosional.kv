@@ -1,0 +1,120 @@
+#:kivy 2.1.0
+<Emosional>:
+    MDFloatLayout:
+        md_bg_color: ("#fff9e1")
+        MDLabel:
+            text: "Tes Kecerdasan Emosional"
+            halign: "center"
+            font_size: "20sp"
+            font_name: "Monradok"
+            pos_hint: {"center_x": 0.5, "center_y": 0.95}
+            color: ("#302c2cff")
+        MDLabel:
+            text: '"Lima Kemampuan Utama"'
+            halign: "center"
+            font_size: "50sp"
+            font_name: "TTSlabs"
+            pos_hint: {"center_x": 0.5, "center_y": 0.89}
+            color: ("#263261ff")
+        MDCard:
+            size_hint: 0.87 , 0.76
+            pos_hint: {"center_x": 0.5, "center_y": 0.45} 
+            md_bg_color: ("#fff9e1")   
+            radius: [25, 25, 25, 25]  
+            elevation: 1.5
+            FloatLayout:
+                Image:
+                    source:"kv/asset/foto/bersabar.png"
+                    size_hint: .34 , .83
+                    pos_hint: {"center_x": 0.15, "center_y": 0.5}  
+                MDLabel:
+                    text: "1. Kesadaran Diri (Self-Awareness)"
+                    halign: "center"
+                    font_size: "18sp"
+                    font_name: "TTSlabs"
+                    pos_hint: {"center_x": 0.43, "center_y": 0.9}
+                    color: ("#302c2cff")
+                MDLabel:
+                    text: "Kemampuan untuk mengenali dan memahami emosi diri sendiri serta menyadari pengaruhnya terhadap pikiran dan perilaku."
+                    halign: "left"
+                    font_size: "18sp"
+                    font_name: "Glacial"
+                    pos_hint: {"center_x": 0.59, "center_y": 0.83}
+                    color: ("#302c2cff")
+                    size_hint_x: 0.55    
+                    text_size: self.width, None
+                MDLabel:
+                    text: "2. Regulasi Diri (Self-Regulation)"
+                    halign: "center"
+                    font_size: "18sp"
+                    font_name: "TTSlabs"
+                    pos_hint: {"center_x": 0.42, "center_y": 0.75}
+                    color: ("#302c2cff")
+                MDLabel:
+                    text: "Kemampuan untuk mengendalikan, mengelola, dan mengekspresikan emosi secara tepat."
+                    halign: "left"
+                    font_size: "18sp"
+                    font_name: "Glacial"
+                    pos_hint: {"center_x": 0.59, "center_y": 0.68}
+                    color: ("#302c2cff")
+                    size_hint_x: 0.55    
+                    text_size: self.width, None
+                MDLabel:
+                    text: "3. Motivasi (Motivation)"
+                    halign: "center"
+                    font_size: "18sp"
+                    font_name: "TTSlabs"
+                    pos_hint: {"center_x": 0.38, "center_y": 0.6}
+                    color: ("#302c2cff")
+                MDLabel:
+                    text: "Kemampuan untuk mendorong diri sendiri mencapai tujuan dengan sikap positif dan ketekunan."
+                    halign: "left"
+                    font_size: "18sp"
+                    font_name: "Glacial"
+                    pos_hint: {"center_x": 0.59, "center_y": 0.53}
+                    color: ("#302c2cff")
+                    size_hint_x: 0.55    
+                    text_size: self.width, None
+                MDLabel:
+                    text: "4. Empati (Empathy)"
+                    halign: "center"
+                    font_size: "18sp"
+                    font_name: "TTSlabs"
+                    pos_hint: {"center_x": 0.37, "center_y": 0.45}
+                    color: ("#302c2cff")
+                MDLabel:
+                    text: "Kemampuan untuk memahami dan merasakan emosi orang lain, serta menanggapi dengan sikap yang tepat."
+                    halign: "left"
+                    font_size: "18sp"
+                    font_name: "Glacial"
+                    pos_hint: {"center_x": 0.59, "center_y": 0.38}
+                    color: ("#302c2cff")
+                    size_hint_x: 0.55    
+                    text_size: self.width, None
+                MDLabel:
+                    text: "5. Manajemen Hubungan (Relationship Management)"
+                    halign: "center"
+                    font_size: "18sp"
+                    font_name: "TTSlabs"
+                    pos_hint: {"center_x": 0.51, "center_y": 0.3}
+                    color: ("#302c2cff")
+                MDLabel:
+                    text: "Kemampuan untuk membangun, menjaga, dan mengelola hubungan sosial secara sehat dan efektif."
+                    halign: "left"
+                    font_size: "18sp"
+                    font_name: "Glacial"
+                    pos_hint: {"center_x": 0.59, "center_y": 0.22}
+                    color: ("#302c2cff")
+                    size_hint_x: 0.55    
+                    text_size: self.width, None
+
+        MDRaisedButton:
+            text: "Kembali"
+            halign: "center"
+            font_size: "17sp"
+            font_name: "Monradok"
+            size_hint: 0.07, 0.05
+            pos_hint: {"center_x": 0.04, "center_y": 0.97}
+            md_bg_color: ("#4e60a6")
+            on_release:
+                root.manager.current = "kecerdasan"

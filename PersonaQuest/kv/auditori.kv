@@ -1,0 +1,54 @@
+#:kivy 2.1.0
+<Auditori>:
+    MDFloatLayout:
+        md_bg_color: ("#fff9e1")
+        MDLabel:
+            text: "Tipe Gaya Belajar"
+            halign: "center"
+            font_size: "20sp"
+            font_name: "Monradok"
+            pos_hint: {"center_x": 0.5, "center_y": 0.95}
+            color: ("#302c2cff")
+        MDLabel:
+            text: '"AUDITORI"'
+            halign: "center"
+            font_size: "50sp"
+            font_name: "TTSlabs"
+            pos_hint: {"center_x": 0.5, "center_y": 0.89}
+            color: ("#263261ff")
+        MDCard:
+            size_hint: 0.87 , 0.78
+            pos_hint: {"center_x": 0.5, "center_y": 0.45} 
+            md_bg_color: ("#fff9e1")   
+            radius: [25, 25, 25, 25]  
+            elevation: 1.5
+            FloatLayout:
+                Image:
+                    source:"kv/asset/foto/auditorigb.png"
+                    size_hint: .34 , .83
+                    pos_hint: {"center_x": 0.15, "center_y": 0.5}  
+                MDLabel:
+                    text: "Gaya belajar auditori merupakan gaya belajar yang menitikberatkan pada penerimaan informasi melalui pendengaran. Individu dengan kecenderungan ini biasanya lebih mudah memahami materi ketika disampaikan secara verbal, baik melalui penjelasan langsung, diskusi, maupun rekaman suara. Mereka memiliki kemampuan yang baik dalam mengingat detail yang didengar, seperti intonasi, ritme, atau urutan penyampaian suatu informasi.\n\nCiri-ciri Gaya Belajar Auditori:\n1. Lebih mudah memahami dan mengingat informasi yang disampaikan secara lisan.\n2. Menunjukkan ketertarikan pada penjelasan verbal, diskusi, atau percakapan langsung.\n3. Mampu mengingat detail suara, intonasi, atau pola tuturan yang pernah didengar.\n4. Lebih fokus ketika belajar sambil mendengarkan, seperti melalui audio materi, rekaman suara, atau musik tertentu.\n5. Mudah terganggu oleh kebisingan atau suara yang tidak relevan karena sensitif terhadap rangsangan auditori.\n\nTips Belajar untuk Individu dengan Gaya Belajar Auditori:\na. Mendengarkan penjelasan secara verbal, baik melalui guru, rekaman suara, podcast edukatif, maupun materi audio lain untuk memperkuat pemahaman.\nb. Mengulang informasi dengan membacakan materi secara keras, karena proses verbal ini membantu memperjelas konsep dan meningkatkan daya ingat.\nc. Mengikuti diskusi, tanya jawab, atau percakapan terstruktur, sehingga informasi dapat dipahami melalui interaksi dan penjelasan lisan."
+                    halign: "left"
+                    font_size: "18sp"
+                    font_name: "Glacial"
+                    pos_hint: {"center_x": 0.63, "center_y": 0.5}
+                    color: ("#302c2cff")
+                    size_hint_x: 0.65    
+                    text_size: self.width, None
+        MDRaisedButton:
+            text: "Kembali"
+            halign: "center"
+            font_size: "17sp"
+            font_name: "Monradok"
+            size_hint: 0.07, 0.05
+            pos_hint: {"center_x": 0.04, "center_y": 0.97}
+            md_bg_color: ("#4e60a6")
+            on_release:
+                root.manager.current = "gayabel"
+                
+
+
+
+
+                    

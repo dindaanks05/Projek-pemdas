@@ -1,0 +1,62 @@
+#:kivy 2.1.0
+<Teseq>:
+    MDFloatLayout:
+        md_bg_color: ("#fff9e1")
+
+        MDBoxLayout:
+            size_hint: 1, 0.17
+            pos_hint: {"top": 1}
+            md_bg_color: ("#4e60a6")
+            FloatLayout:
+                MDLabel:
+                    text: "Tes Kecerdasan Emosional"
+                    halign: "center"
+                    font_size: "30sp"
+                    font_name: "TTSlabs"
+                    pos_hint: {"center_x": 0.5, "center_y": 0.7}
+                    color: ("#fff9e1")
+                MDLabel:
+                    text: "Jawablah pertanyaan berikut ini sesuai dengan tingkat kecocokan berdasarkan kondisimu saat ini"
+                    halign: "center"
+                    font_size: "23sp"
+                    font_name: "Glacial"
+                    pos_hint: {"center_x": 0.5, "center_y": 0.4}
+                    color: ("#fff9e1")
+
+        MDBoxLayout:
+            size_hint: 0.94, 0.55
+            pos_hint: {"center_x": 0.5, "center_y": 0.55}
+            md_bg_color: ("#fff9e1")
+            orientation: "vertical"
+            padding: 20
+            spacing: 10
+            MDBoxLayout:
+                id: question_container
+                orientation: "vertical"
+                spacing: 15
+        
+        MDRaisedButton:
+            text: "Berikutnya"
+            halign: "center"
+            font_size: "17sp"
+            font_name: "Glacial"
+            size_hint: 0.08, 0.06
+            pos_hint: {"center_x": 0.5, "center_y": 0.08}
+            md_bg_color: ("#4e60a6")
+            on_release: root.next_page(self)
+        
+
+#<ResultScreen>:
+#    MDBoxLayout:
+ #       orientation: "vertical"
+ #       padding: 20
+  #      spacing: 15
+  #      MDLabel:
+  #          text: "Hasil Tes"
+  #          font_size: "22sp"
+  #      MDLabel:
+  #          id: score_label
+  #          text: "Skor: 0"
+  #      MDLabel:
+  #          id: level_label
+  #          text: "Tingkat: -"

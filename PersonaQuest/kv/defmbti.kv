@@ -1,0 +1,231 @@
+<DefMBTIScreen>:
+    name: "defmbti"
+    md_bg_color: "#fff9e1"  # krem
+
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: "40dp", "100dp", "40dp", "40dp"
+        spacing: "20dp"
+
+        Widget:
+            size_hint_y: None
+            height: "60dp"
+
+        # Judul biru seperti banner
+        MDBoxLayout:
+            size_hint_y: None
+            height: "65dp"
+            md_bg_color: "#4e60a6"
+            radius: [20,20,20,20]
+            padding: "10dp"
+
+            MDLabel:
+                text: "\"TES MBTI\""
+                halign: "center"
+                valign: "middle"
+                color: 1, 1, 1, 1
+                font_name:"TTSlabs"
+                font_size: "42sp"
+                bold: True
+
+        # ===== TEKS PENJELASAN & DIMENSI (DITENGAH) =====
+        MDLabel:
+            text: "Tes MBTI (Myers–Briggs Type Indicator) adalah tes kepribadian yang mengelompokkan orang ke dalam 16 tipe berdasarkan preferensi cara berinteraksi dengan dunia, memproses informasi, mengambil keputusan, dan mengatur hidup sehari-hari."
+            halign: "center"
+            theme_text_color: "Secondary"
+            font_name: "Glacial"
+            font_size: "20sp"
+            bold: True
+            size_hint_y: None
+            height: self.texture_size[1] + dp(6)
+                
+        MDLabel:
+            text: "MBTI membagi kepribadian berdasarkan 4 pasangan dimensi:"
+            halign: "center"
+            theme_text_color: "Primary"
+            font_name: "Glacial"
+            font_size: "18sp"
+            bold: True
+            size_hint_y: None
+            height: self.texture_size[1] + dp(6)
+            text_size: self.width, None
+                    
+        MDGridLayout:
+            cols: 4
+            size_hint_y: None
+            height: "70dp"
+            #padding: "40dp", "0dp", "40dp", "0dp"
+            spacing: "10dp"
+
+            # I vs E
+            MDBoxLayout:
+                md_bg_color: "#4e60a6"
+                radius: [20,20,20,20]
+                padding: "10dp"
+                MDLabel:
+                    text: "Introversion (I) vs Extraversion (E):\ncara mendapatkan energi, dari dunia dalam atau luar."
+                    halign: "center"
+                    valign: "middle"
+                    color: 1,1,1,1
+                    font_name: "Glacial"
+                    font_size: "15sp"
+                    text_size: self.width, None
+
+            # S vs N
+            MDBoxLayout:
+                md_bg_color: "#4e60a6"
+                radius: [20,20,20,20]
+                padding: "10dp"
+                MDLabel:
+                    text: "Sensing (S) vs Intuition (N):\ncara mengumpulkan informasi, fokus fakta atau pola/kemungkinan."
+                    halign: "center"
+                    valign: "middle"
+                    color: 1,1,1,1
+                    font_name: "Glacial"
+                    font_size: "15sp"
+                    text_size: self.width, None
+
+            # T vs F
+            MDBoxLayout:
+                md_bg_color: "#4e60a6"
+                radius: [20,20,20,20]
+                padding: "10dp"
+                MDLabel:
+                    text: "Thinking (T) vs Feeling (F):\ncara membuat keputusan, lebih logika atau nilai/perasaan."
+                    halign: "center"
+                    valign: "middle"
+                    color: 1,1,1,1
+                    font_name: "Glacial"
+                    font_size: "15sp"
+                    text_size: self.width, None
+
+            # J vs P
+            MDBoxLayout:
+                md_bg_color: "#4e60a6"
+                radius: [20,20,20,20]
+                padding: "10dp"
+                MDLabel:
+                    text: "Judging (J) vs Perceiving (P):\ngaya hidup, lebih terstruktur atau fleksibel."
+                    halign: "center"
+                    valign: "middle"
+                    color: 1,1,1,1
+                    font_name: "Glacial"
+                    font_size: "15sp"
+                    text_size: self.width, None
+
+        # ===== GRID 16 TIPE DI TENGAH =====
+        MDBoxLayout:
+            size_hint_y: None
+            height: "260dp"
+            padding: "0dp", "10dp", "0dp", "0dp"
+
+            Widget:
+
+            GridLayout:
+                cols: 8        # 8 gambar di baris 1, 8 di baris 2 seperti desainmu
+                rows: 2
+                spacing: "14dp"
+                size_hint: None, None
+                row_default_height: "95dp"
+                row_force_default: True
+                col_default_width: "95dp"
+                col_force_default: True
+                width: self.minimum_width
+                height: self.minimum_height
+                pos_hint: {"center_x": 0.5}   # paksa di tengah parent
+
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/ENTP.jpg"
+                    allow_stretch: True
+                    keep_ratio: True
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/ENTJ.jpg"
+                    allow_stretch: True
+                    keep_ratio: True
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/ENFJ.jpg"
+                    keep_ratio: True
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/ENFP.jpg"
+                    allow_stretch: True
+                    keep_ratio: True
+
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/ESFJ.jpg"
+                    allow_stretch: True
+                    keep_ratio: True
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/ESTJ.jpg"
+                    allow_stretch: True
+                    keep_ratio: True
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/ESTP.jpg"
+                    allow_stretch: True
+                    keep_ratio: True
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/ESFP.jpg"
+                    allow_stretch: True
+                    keep_ratio: True
+
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/INTP.jpg"
+                    allow_stretch: True
+                    keep_ratio: True
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/INTJ.jpg"
+                    allow_stretch: True
+                    keep_ratio: True
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/INFJ.jpg"
+                    allow_stretch: True
+                    keep_ratio: True
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/INFP.jpg"
+                    allow_stretch: True
+                    keep_ratio: True
+
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/ISFJ.jpg"
+                    allow_stretch: True
+                    keep_ratio: True
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/ISTJ.jpg"
+                    allow_stretch: True
+                    keep_ratio: True
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/ISTP.jpg"
+                    allow_stretch: True
+                    keep_ratio: True
+                Image:
+                    source: "PersonaQuest/kv/asset/foto/ISFP.jpg"
+                    allow_stretch: True
+                    keep_ratio: True
+            Widget:
+
+        # ===== TOMBOL KEMBALI & MULAI TES DI BAWAH TENGAH =====
+        MDBoxLayout:
+            size_hint_y: None
+            height: "80dp"
+            padding: "0dp", "10dp", "0dp", "0dp"
+            spacing: "20dp"
+            pos_hint: {"center_x": 0.5}
+
+            Widget:
+            MDRaisedButton:
+                text: "Kembali"
+                md_bg_color: "#d3393a"
+                font_name: "TTSlabs"
+                #text_color: "#ffffffff"
+                size_hint_x: None
+                width: "180dp"
+                on_release: app.wm.current = "beranda"
+            
+            MDRaisedButton:
+                text: "Mulai Tes"
+                md_bg_color: "#4e60a6"
+                font_name: "TTSlabs"
+                size_hint_x: None
+                width: "180dp"
+                #pos_hint: {"center_y": 0.5}
+                on_release: app.wm.current = "panduan_mbti"
+            Widget:

@@ -1,0 +1,184 @@
+#:kivy 2.1.0
+<LabelBorder@MDLabel>:
+    size_hint: 0.5, 0.1
+    size: self.texture_size[0] + dp(4), self.texture_size[1] + dp(4)
+    padding: dp(2), dp(2)
+    canvas.before:
+        Color:
+            rgba:  0.305, 0.376, 0.651, 1
+        Line:
+            rectangle: (self.x, self.y, self.width, self.height)
+            width: 1.3
+<Gayabel@Screen>:
+    MDFloatLayout:
+        md_bg_color: ("#fff9e1")
+        MDCard:
+            size_hint: 1, 0.2
+            pos_hint: {"top": 1} 
+            md_bg_color: ("#4e60a6")   
+            radius: [25, 25, 25, 25]  
+            elevation:  0   
+    MDLabel:
+        text: '"Kenali Gaya Belajarmu"'
+        halign: "center"
+        font_size: "50sp"
+        font_name: "TTSlabs"
+        pos_hint: {"center_x": 0.5, "center_y": 0.88}
+        color: ("#fff9e1")
+    MDLabel:
+        text: "Skala VAK"
+        halign: "center"
+        font_size: "18sp"
+        font_name: "TTSlabs"
+        pos_hint: {"center_x": 0.5, "center_y": 0.77}
+        color: ("#741515ff")
+
+    LabelBorder:
+        text: "Tes Gaya Belajarmu dengan Skala VAK"
+        halign: "center"
+        font_size: "20sp"
+        font_name: "TTSlabs"
+        pos_hint: {"center_x": 0.5, "center_y": 0.70}
+        color: ("#000000")
+    BoxLayout:
+        orientation: "vertical"
+        padding: 2
+        md_bg_color: ("#4e60a6")
+
+    MDLabel:
+        text: "Tes gaya belajar dengan Skala VAK merupakan alat penilaian yang digunakan untuk mengidentifikasi preferensi belajar berdasarkan tiga kategori utama: Visual, Auditori, dan Kinestetik. Tes ini bertujuan untuk membantu memahami cara mereka memproses informasi secara efektif, sehingga dapat meningkatkan hasil belajar dan produktivitas dalam berbagai konteks, seperti pendidikan, pekerjaan, dan pengembangan diri."
+        halign: "left"
+        font_name: "Glacial"
+        pos_hint: {"center_x": 0.5, "center_y": 0.58}
+        color: ("#4e4d4dff")
+        size_hint_x: 0.8          
+        text_size: self.width, None  
+
+    MDCard:
+        size_hint: 0.27, 0.36
+        pos_hint: {"center_x": 0.2, "center_y": 0.32} 
+        md_bg_color: ("#8d91a5ff")   
+        radius: [25, 25, 25, 25]  
+        elevation:  0 
+        FloatLayout:
+            Image:
+                source:"kv/asset/foto/visualgb.png"
+                size_hint: .3 , .7
+                pos_hint: {"center_x": 0.75, "center_y": 0.5}
+            MDTextButton:
+                text: "Visual"
+                halign: "center"
+                font_size: "20sp"
+                font_name: "TTSlabs"
+                pos_hint: {"center_x": 0.15, "center_y": 0.89}
+                color: ("#000000")
+                on_release:
+                    root.manager.current = "visual"
+            MDLabel:
+                text: "Tipe visual"
+                halign: "center"
+                font_size: "18sp"
+                font_name: "Monradok"
+                pos_hint: {"center_x": 0.17, "center_y": 0.80}
+                color: ("#263261ff")
+            MDLabel:
+                text: "Gaya belajar visual menyerap informasi terkait dengan visual, warna, gambar, peta, diagram dan belajar dari apa yang dilihat oleh mata."
+                halign: "left"
+                font_size: "16sp"
+                font_name: "Glacial"
+                pos_hint: {"center_x": 0.30, "center_y": 0.48}
+                color: ("#302c2cff")
+                size_hint_x: 0.5      
+                text_size: self.width, None
+                  
+    MDCard:
+        size_hint: 0.27, 0.36
+        pos_hint: {"center_x": 0.5, "center_y": 0.32} 
+        md_bg_color: ("#8d91a5ff")   
+        radius: [25, 25, 25, 25]  
+        elevation:  0
+        FloatLayout:
+            Image:
+                source:"kv/asset/foto/auditorigb.png"
+                size_hint: .3 , .7
+                pos_hint: {"center_x": 0.75, "center_y": 0.5} 
+            MDTextButton:
+                text: "Auditori"
+                halign: "center"
+                font_size: "20sp"
+                font_name: "TTSlabs"
+                pos_hint: {"center_x": 0.17, "center_y": 0.89}
+                color: ("#000000")
+                on_release:
+                    root.manager.current = "auditori"
+            MDLabel:
+                text: "Tipe Auditori"
+                halign: "center"
+                font_size: "18sp"
+                font_name: "Monradok"
+                pos_hint: {"center_x": 0.19, "center_y": 0.80}
+                color: ("#263261ff")
+            MDLabel:
+                text: "Gaya belajar auditori adalah gaya belajar dengan cara mendengar, yang memberikan penekanan pada segala jenis bunyi dan kata, baik yang diciptakan maupun diingat."
+                halign: "left"
+                font_size: "16sp"
+                font_name: "Glacial"
+                pos_hint: {"center_x": 0.30, "center_y": 0.40}
+                color: ("#302c2cff")
+                size_hint_x: 0.5    
+                text_size: self.width, None
+    MDCard:
+        size_hint: 0.27, 0.36
+        pos_hint: {"center_x": 0.8, "center_y": 0.32} 
+        md_bg_color: ("#8d91a5ff")   
+        radius: [25, 25, 25, 25]  
+        elevation:  0
+        FloatLayout:
+            Image:
+                source:"kv/asset/foto/kinestetikgb.png"
+                size_hint: .3 , .7
+                pos_hint: {"center_x": 0.75, "center_y": 0.5} 
+            MDTextButton:
+                text: "Kinestetik"
+                halign: "center"
+                font_size: "20sp"
+                font_name: "TTSlabs"
+                pos_hint: {"center_x": 0.21, "center_y": 0.89}
+                color: ("#000000")
+                on_release:
+                    root.manager.current = "kinestetik"
+            MDLabel:
+                text: "Tipe Kinestetik"
+                halign: "center"
+                font_size: "18sp"
+                font_name: "Monradok"
+                pos_hint: {"center_x": 0.22, "center_y": 0.79}
+                color: ("#263261ff")
+            MDLabel:
+                text: "Gaya belajar kinestetik dapat belajar paling baik dengan berinteraksi atau mengalami hal-hal di sekitarnya."
+                halign: "left"
+                font_size: "16sp"
+                font_name: "Glacial"
+                pos_hint: {"center_x": 0.31, "center_y": 0.52}
+                color: ("#302c2cff")
+                size_hint_x: 0.5      
+                text_size: self.width, None
+    MDRaisedButton:
+        text: "Kembali"
+        font_size: "18sp"
+        font_name: "TTSlabs"
+        size_hint: 0.05, 0.07
+        pos_hint: {"center_x": 0.06, "center_y": 0.07}
+        md_bg_color: ("#b14646ff")
+        on_release:
+            root.manager.current = "beranda"
+    MDRaisedButton:
+        text: "Tes Sekarang"
+        font_size: "18sp"
+        font_name: "TTSlabs"
+        size_hint: 0.05, 0.07
+        pos_hint: {"center_x": 0.50, "center_y": 0.07}
+        md_bg_color: ("#4e60a6")
+        on_release:
+            root.manager.current = "panduangb"
+                

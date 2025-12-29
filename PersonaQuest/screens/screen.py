@@ -2,6 +2,16 @@ from screens.hallog import Hallog
 from screens.daftar import Daftar
 from screens.beranda import Beranda
 from screens.quizmbti import QuizScreen
-
-
-
+from screens.gayabel import Gayabel
+from screens.visual import Visual
+from screens.auditori import Auditori 
+from screens.kinestetik import Kinestetik
+from screens.panduangb import Panduangb
+from screens.tesgb import Tesgb
+from screens.hasilgb import Hasilgb
+from screens.kecerdasan import Kecerdasan
+from screens.emosional import Emosional
+from screens.panduaneq import Panduaneq
+from screens.teseq import Teseq
+from screens.hasileq import Hasileq
+from screens.about_us import AboutUs

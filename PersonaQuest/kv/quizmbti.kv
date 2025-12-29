@@ -142,6 +142,16 @@
                 size_hint_y: None
                 height: self.texture_size[1] + dp(8)
 
+            MDRaisedButton:
+                text:"kembali"
+                font_size : "16sp"              
+                font_name: "OpenSans"   
+                theme_text_color: "Primary"                
+                size_hint_x: None
+                md_bg_color: ("#b14646ff")                    
+                pos_hint: {"x": 0.05, "top": 0.95}                                    
+                on_press: app.root.current = 'defmbti'
+
             # Wadah utama yang lebarnya dibatasi dan di-center
             BoxLayout:
                 orientation: "vertical"
@@ -170,31 +180,42 @@
                 #    spacing: dp(16)
                 BoxLayout:
                     size_hint_y: None
+                    size_hint_x: 0.7
+                    pos_hint: {"center_x": 0.5}
                     height: dp(56)
                     spacing: dp(16)
 
-                    MDFillRoundFlatButton:
+                    MDRaisedButton:
                         text: "Previous"
-                        size_hint_x: None
-                        width: dp(120)
-                        disabled: root.current_page == 0
-                        on_release: root.go_prev_page()
+                        font_size: "18sp"
+                        font_name: "OpenSans"
+                        size_hint: None, None
+                        size: dp(120), dp(40)
+                        md_bg_color: ("#4e60a6")
+                        disabled: root.current_page == 1
+                        on_release: root.go_previous_page()
 
                     Widget:
+                        size_hint_x: 1
 
-                    MDFillRoundFlatButton:
+                    MDRaisedButton:
                         text: "Next"
-                        size_hint_x: None
-                        width: dp(120)
-                        # max_page = (len(questions) - 1) // page_size
-                        opacity: 1 if root.current_page < (len(root.questions) - 1) // root.page_size else 0
-                        disabled: root.current_page >= (len(root.questions) - 1) // root.page_size
+                        font_size: "18sp"
+                        font_name: "OpenSans"
+                        size_hint: None, None
+                        md_bg_color: ("#4e60a6")
+                        size: dp(120), dp(40)
+                        opacity: 1 if root.current_page < root.max_page else 0
+                        disabled: root.current_page >= root.max_page
                         on_release: root.go_next_page()
 
                     MDRaisedButton:
-                        text: "Hitung Skor"
-                        size_hint_x: None
-                        width: dp(140)
-                        opacity: 1 if root.current_page == (len(root.questions) - 1) // root.page_size else 0
-                        disabled: root.current_page != (len(root.questions) - 1) // root.page_size
+                        text: "Hitung Skor" 
+                        font_size: "18sp"
+                        font_name: "OpenSans"
+                        size_hint: None, None
+                        size: dp(140), dp(40)
+                        md_bg_color: ("#4e60a6")
+                        opacity: 1 if root.current_page == root.max_page else 0
+                        disabled: root.current_page != root.max_page
                         on_release: root.calculate_score()

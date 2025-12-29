@@ -1,0 +1,291 @@
+#:import MDFillRoundFlatButton kivymd.uix.button.MDFillRoundFlatButton
+#:import MDFlatButton kivymd.uix.button.MDFlatButton
+#:import MDCard kivymd.uix.card.MDCard
+
+<PanduanMBTIScreen>:
+    name: "panduan_mbti"
+    md_bg_color: "#fff9e1"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: "40dp"
+        spacing: "20dp"
+
+        # ===== TOMBOL KEMBALI MERAH DI KIRI ATAS =====
+        MDBoxLayout:
+            size_hint_y: None
+            height: "50dp"
+
+            MDRaisedButton:
+                text: "Kembali"
+                md_bg_color: "#d3393a"
+                font_name: "TTSlabs"
+                #text_color: "#ffffffff"
+                size_hint_x: None
+                width: "180dp"
+                on_release: app.wm.current = "defmbti"
+            Widget:
+
+        # ===== HEADER BIRU =====
+        MDBoxLayout:
+            size_hint_y: None
+            height: "80dp"
+            md_bg_color: "#4e60a6"
+            radius: [20, 20, 20, 20]
+
+            MDLabel:
+                text: "\"Panduan Pengerjaan Kuis MBTI\""
+                halign: "center"
+                valign: "middle"
+                font_name: "LeagueSpartan"
+                font_size: "22sp"
+                bold: True
+                color: 1, 1, 1, 1
+
+        # ===== TIGA KARTU LANGKAH =====
+        MDGridLayout:
+            cols: 3
+            spacing: "20dp"
+            size_hint_y: None
+            height: "230dp"
+
+            MDCard:
+                orientation: "vertical"
+                md_bg_color: "#4e60a6"
+                radius: [25, 25, 25, 25]
+                padding: "20dp"
+                elevation: 0
+
+                MDLabel:
+                    text: "1"
+                    halign: "center"
+                    font_name: "LeagueSpartan"
+                    font_size: "26sp"
+                    bold: True
+                    color: 1, 1, 1, 1
+                    size_hint_y: None
+                    height: "40dp"
+
+                MDBoxLayout:
+                    md_bg_color: "#ffffffff"
+                    radius: [15, 15, 15, 15]
+                    padding: "10dp"
+
+                    MDLabel:
+                        text: "Baca Pertanyaan dengan Teliti"
+                        halign: "center"
+                        valign: "middle"
+                        font_name: "OpenSans"
+                        font_size: "14sp"
+                        color: 0, 0, 0, 1
+
+            MDCard:
+                orientation: "vertical"
+                md_bg_color: "#4e60a6"
+                radius: [25, 25, 25, 25]
+                padding: "20dp"
+                elevation: 0
+
+                MDLabel:
+                    text: "2"
+                    halign: "center"
+                    font_name: "LeagueSpartan"
+                    font_size: "26sp"
+                    bold: True
+                    color: 1, 1, 1, 1
+                    size_hint_y: None
+                    height: "40dp"
+
+                MDBoxLayout:
+                    md_bg_color: "#ffffffff"
+                    radius: [15, 15, 15, 15]
+                    padding: "10dp"
+
+                    MDLabel:
+                        text: "Pilih jawaban dari Sangat Tidak Setuju sampai Sangat Setuju"
+                        halign: "center"
+                        valign: "middle"
+                        font_name: "OpenSans"
+                        font_size: "14sp"
+                        color: 0, 0, 0, 1
+
+            MDCard:
+                orientation: "vertical"
+                md_bg_color: "#4e60a6"
+                radius: [25, 25, 25, 25]
+                padding: "20dp"
+                elevation: 0
+
+                MDLabel:
+                    text: "3"
+                    halign: "center"
+                    font_name: "LeagueSpartan"
+                    font_size: "26sp"
+                    bold: True
+                    color: 1, 1, 1, 1
+                    size_hint_y: None
+                    height: "40dp"
+
+                MDBoxLayout:
+                    md_bg_color: "#ffffffff"
+                    radius: [15, 15, 15, 15]
+                    padding: "10dp"
+
+                    MDLabel:
+                        text: "Hitung Skor untuk melihat Tipe MBTI Kamu"
+                        halign: "center"
+                        valign: "middle"
+                        font_name: "OpenSans"
+                        font_size: "14sp"
+                        color: 0, 0, 0, 1
+
+        # ===== BAR SKALA + TOMBOL DI DALAM KOTAK =====
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: "10dp"
+            size_hint_y: None
+            height: "140dp"
+            padding: "40dp", 0, "40dp", 0
+
+            # 5 SEGMENT: BAR + TOMBOL DI DALAM
+            MDBoxLayout:
+                size_hint_y: None
+                height: "70dp"
+                spacing: 0
+
+                # SANGAT TIDAK SETUJU
+                MDBoxLayout:
+                    orientation: "vertical"
+                    md_bg_color: "#d14040"
+                    radius: [20, 0, 0, 20]
+
+                    Widget:
+                    MDIconButton:
+                        id: btn_sangat_tidak
+                        icon: "circle"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        md_bg_color: 1, 1, 1, 1
+                        size_hint: None, None
+                        size: "28dp", "28dp"
+                        pos_hint: {"center_x": 0.5}
+                        on_release: app.set_scale_choice(0)
+                    Widget:
+
+                # TIDAK SETUJU
+                MDBoxLayout:
+                    orientation: "vertical"
+                    md_bg_color: "#d16d6d"
+
+                    Widget:
+                    MDIconButton:
+                        id: btn_tidak
+                        icon: "circle"
+                        theme_text_color: "Custom"
+                        text_color: "#ffffffff"
+                        md_bg_color: 1, 1, 1, 1
+                        size_hint: None, None
+                        size: "28dp", "28dp"
+                        pos_hint: {"center_x": 0.5}
+                        on_release: app.set_scale_choice(1)
+                    Widget:
+
+                # NETRAL
+                MDBoxLayout:
+                    orientation: "vertical"
+                    md_bg_color: "#c8b7b7"
+
+                    Widget:
+                    MDIconButton:
+                        id: btn_netral
+                        icon: "circle"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        md_bg_color: 1, 1, 1, 1
+                        size_hint: None, None
+                        size: "28dp", "28dp"
+                        pos_hint: {"center_x": 0.5}
+                        on_release: app.set_scale_choice(2)
+                    Widget:
+
+                # SETUJU
+                MDBoxLayout:
+                    orientation: "vertical"
+                    md_bg_color: "#afdb9b"
+
+                    Widget:
+                    MDIconButton:
+                        id: btn_setuju
+                        icon: "circle"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        md_bg_color: 1, 1, 1, 1
+                        size_hint: None, None
+                        size: "28dp", "28dp"
+                        pos_hint: {"center_x": 0.5}
+                        on_release: app.set_scale_choice(3)
+                    Widget:
+
+                # SANGAT SETUJU
+                MDBoxLayout:
+                    orientation: "vertical"
+                    md_bg_color: "#75ce4d"
+                    radius: [0, 20, 20, 0]
+
+                    Widget:
+                    MDIconButton:
+                        id: btn_sangat_setuju
+                        icon: "circle"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        md_bg_color: 1, 1, 1, 1
+                        size_hint: None, None
+                        size: "28dp", "28dp"
+                        pos_hint: {"center_x": 0.5}
+                        on_release: app.set_scale_choice(4)
+                    Widget:
+
+            # LABEL DI BAWAH
+            MDBoxLayout:
+                size_hint_y: None
+                height: "30dp"
+                spacing: "10dp"
+
+                MDLabel:
+                    text: "Sangat Tidak Setuju"
+                    halign: "center"
+                    font_name: "OpenSans"
+                    font_size: "12sp"
+                MDLabel:
+                    text: "Tidak Setuju"
+                    halign: "center"
+                    font_name: "OpenSans"
+                    font_size: "12sp"
+                MDLabel:
+                    text: "Netral"
+                    halign: "center"
+                    font_name: "OpenSans"
+                    font_size: "12sp"
+                MDLabel:
+                    text: "Setuju"
+                    halign: "center"
+                    font_name: "OpenSans"
+                    font_size: "12sp"
+                MDLabel:
+                    text: "Sangat Setuju"
+                    halign: "center"
+                    font_name: "OpenSans"
+                    font_size: "12sp"
+
+        Widget:
+
+        # ===== TOMBOL MULAI TES =====
+        MDFillRoundFlatButton:
+            text: "Mulai Tes"
+            font_name: "LeagueSpartan"
+            font_size: "18sp"
+            md_bg_color: "#4e60a6"
+            pos_hint: {"center_x": .5}
+            size_hint_x: None
+            width: "220dp"
+            on_release: app.wm.current = "quizmbti"

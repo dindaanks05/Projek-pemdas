@@ -1,0 +1,54 @@
+#:kivy 2.1.0
+<Visual>:
+    MDFloatLayout:
+        md_bg_color: ("#fff9e1")
+        MDLabel:
+            text: "Tipe Gaya Belajar"
+            halign: "center"
+            font_size: "20sp"
+            font_name: "Monradok"
+            pos_hint: {"center_x": 0.5, "center_y": 0.95}
+            color: ("#302c2cff")
+        MDLabel:
+            text: '"VISUAL"'
+            halign: "center"
+            font_size: "50sp"
+            font_name: "TTSlabs"
+            pos_hint: {"center_x": 0.5, "center_y": 0.89}
+            color: ("#263261ff")
+        MDCard:
+            size_hint: 0.87 , 0.76
+            pos_hint: {"center_x": 0.5, "center_y": 0.45} 
+            md_bg_color: ("#fff9e1")   
+            radius: [25, 25, 25, 25]  
+            elevation: 1.5
+            FloatLayout:
+                Image:
+                    source:"kv/asset/foto/visualgb.png"
+                    size_hint: .34 , .83
+                    pos_hint: {"center_x": 0.15, "center_y": 0.5}  
+                MDLabel:
+                    text: "Gaya belajar visual merupakan gaya belajar yang mengutamakan penerimaan informasi melalui penglihatan, seperti warna, gambar, peta, diagram, grafik, video, dan bentuk visual lainnya. Individu dengan gaya belajar visual cenderung lebih cepat memahami materi ketika disajikan dalam bentuk yang terstruktur, teratur, serta menarik secara visual.\n\nCiri-ciri Gaya Belajar Visual:\n1. Lebih mudah memahami informasi ketika disertai gambar atau bentuk visual lainnya.\n2. Menyukai aktivitas membaca serta mengamati diagram atau ilustrasi.\n3. Memiliki kecenderungan untuk belajar secara teliti dan rapi.\n4. Menyukai tampilan materi yang tertata dan menarik secara visual.\n5. Mengalami kesulitan untuk duduk diam dalam jangka waktu lama.\n6. Memiliki minat pada aktivitas seperti permainan visual atau olahraga.\n\nTips Belajar untuk Individu dengan Gaya Belajar Visual:\na. Gunakan diagram, mind map, atau tabel untuk merangkum materi agar lebih mudah dipahami secara visual.\nb. Tandai bagian penting dengan warna, seperti stabilo atau kode warna tertentu untuk membantu fokus dan memperkuat ingatan.\nc. Manfaatkan media visual seperti infografis, ilustrasi, dan video pembelajaran untuk mempercepat pemahaman konsep."
+                    halign: "left"
+                    font_size: "18sp"
+                    font_name: "Glacial"
+                    pos_hint: {"center_x": 0.63, "center_y": 0.5}
+                    color: ("#302c2cff")
+                    size_hint_x: 0.65    
+                    text_size: self.width, None
+        MDRaisedButton:
+            text: "Kembali"
+            halign: "center"
+            font_size: "17sp"
+            font_name: "Monradok"
+            size_hint: 0.07, 0.05
+            pos_hint: {"center_x": 0.04, "center_y": 0.97}
+            md_bg_color: ("#4e60a6")
+            on_release:
+                root.manager.current = "gayabel"
+                
+
+
+
+
+                    

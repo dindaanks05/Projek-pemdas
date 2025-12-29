@@ -1,0 +1,89 @@
+#:kivy 2.1.0
+<Kecerdasan>
+    MDFloatLayout:
+        md_bg_color: ("#fff9e1")
+        MDCard:
+            size_hint: 1, 0.3
+            pos_hint: {"top": 1} 
+            md_bg_color: ("#4e60a6")   
+            radius: [25, 25, 25, 25]  
+            elevation:  0
+            FloatLayout:
+                MDLabel:
+                    text: '"Kenali Emosimu,\n Kendalikan Masa Depanmu"'
+                    halign: "left"
+                    font_size: "42sp"
+                    font_name: "TTSlabs"
+                    pos_hint: {"center_x": 0.52, "center_y": 0.5}
+                    color: ("#fff9e1")
+                Image:
+                    source:"kv/asset/foto/bersabar.png"
+                    size_hint: 1 , 1
+                    pos_hint: {"center_x": 0.8, "center_y": 0.5}
+        
+        MDLabel:
+            text: "Tahukah kalian apa itu Tes Kecerdasan Emosional?"
+            halign: "center"
+            font_size: "25sp"
+            font_name: "TTSlabs"
+            pos_hint: {"center_x": 0.5, "center_y": 0.65}
+            color: ("#741515ff")
+        MDLabel:
+            text: "Tes kecerdasan emosional merupakan alat ukur psikologis yang digunakan untuk menilai kemampuan individu dalam mengenali, memahami, mengelola, dan mengekspresikan emosi diri sendiri serta memahami emosi orang lain dan membina hubungan sosial secara efektif."
+            halign: "left"
+            font_size: "18sp"
+            font_name: "Glacial"
+            pos_hint: {"center_x": 0.5, "center_y": 0.57}
+            color: ("#302c2cff")
+            size_hint_x: 0.8    
+            text_size: self.width, None
+        MDLabel:
+            text: "Tes ini berfokus pada aspek-aspek non-kognitif yang berkaitan dengan perilaku, sikap, dan interaksi sosial, sehingga berbeda dengan tes kecerdasan intelektual (IQ) yang lebih menekankan pada kemampuan berpikir logis dan akademik. Kecerdasan emosional berperan penting dalam menentukan cara seseorang menghadapi tekanan, mengambil keputusan, serta menjalin hubungan dengan lingkungan sosialnya."
+            halign: "left"
+            font_size: "18sp"
+            font_name: "Glacial"
+            pos_hint: {"center_x": 0.5, "center_y": 0.46}
+            color: ("#302c2cff")
+            size_hint_x: 0.8    
+            text_size: self.width, None
+        MDLabel:
+            text: "Secara umum, tes kecerdasan emosional mencakup lima kemampuan utama:\n1. Kesadaran Diri (Self-Awareness)\n2. Regulasi Diri (Self-Regulation)\n3. Motivasi (Motivation)\n4. Empati (Empathy)\n5. Manajemen Hubungan (Relationship Management)"
+            halign: "left"
+            font_size: "18sp"
+            font_name: "Glacial"
+            pos_hint: {"center_x": 0.7, "center_y": 0.27}
+            color: ("#302c2cff")
+            size_hint_x: 0.5    
+            text_size: self.width, None
+        Image:
+            source:"kv/asset/foto/emosional.png"
+            size_hint: .25 , .3
+            pos_hint: {"center_x": 0.3, "center_y": 0.23}
+        MDTextButton:
+            text: "Selengkapnya"
+            halign: "center"
+            font_size: "18sp"
+            font_name: "Glacial"
+            pos_hint: {"center_x": 0.49, "center_y": 0.15}
+            color: ("#4e60a6")
+            on_release:
+                root.manager.current = "emosional"
+        MDRaisedButton:
+            text: "Tes Sekarang"
+            font_size: "18sp"
+            font_name: "TTSlabs"
+            size_hint: 0.05, 0.07
+            pos_hint: {"center_x": 0.50, "center_y": 0.05}
+            md_bg_color: ("#4e60a6")
+            on_release:
+                root.manager.current = "panduaneq"
+        MDRaisedButton:
+            text: "Kembali"
+            halign: "center"
+            font_size: "17sp"
+            font_name: "Monradok"
+            size_hint: 0.07, 0.05
+            pos_hint: {"center_x": 0.04, "center_y": 0.97}
+            md_bg_color: ("#ff0000ff")
+            on_release:
+                root.manager.current = "beranda"

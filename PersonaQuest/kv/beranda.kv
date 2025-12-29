@@ -15,8 +15,10 @@
                 size: dp(150), dp(150)
                 width: dp(150)
                 pos_hint:{"center_x": 0.50}
+
             MDSeparator:
                 height: dp(1)
+                md_bg_color: "#d0d0d0"
 
             # Menu
             MDBoxLayout:
@@ -44,44 +46,44 @@
                             app.wm.get_screen("beranda").ids.content_manager.current = "beranda_konten"
 
                 # Baris Profil
-                MDBoxLayout:
-                    orientation: "horizontal"
-                    size_hint_y: None
-                    height: dp(32)
-                    spacing: dp(8)
-                    padding: 0, dp(4)
-                    MDFlatButton:
-                        text: "Profil"
+                #MDBoxLayout:
+                #    orientation: "horizontal"
+                #    size_hint_y: None
+                #    height: dp(32)
+                #    spacing: dp(8)
+                #    padding: 0, dp(4)
+                #    MDFlatButton:
+                #        text: "Profil"
                         # icon: "account-circle-outline"
-                        theme_text_color: "Custom"
-                        text_color:("#232c7c")                        
-                        md_bg_color:("#fff9e1")
-                        halign: "left"
-                        font_name: "OpenSans"
-                        valign: "center"
-                        size_hint: 1, None
-                        height: dp(28)
-                        on_release: 
-                            app.wm.current = "beranda"  # pastikan WindowManager tetap di screen beranda
-                            app.wm.get_screen("beranda").ids.content_manager.current = "profil_form"
+                #        theme_text_color: "Custom"
+                #        text_color:("#232c7c")                        
+                #        md_bg_color:("#fff9e1")
+                #        halign: "left"
+                #        font_name: "OpenSans"
+                #        valign: "center"
+                #        size_hint: 1, None
+                #        height: dp(28)
+                #        on_release: 
+                #            app.wm.current = "beranda"  # pastikan WindowManager tetap di screen beranda
+                #            app.wm.get_screen("beranda").ids.content_manager.current = "profil_form"
 
                 # Baris Pengaturan
-                MDBoxLayout:
-                    orientation: "horizontal"
-                    size_hint_y: None
-                    height: dp(32)
-                    spacing: dp(8)
-                    padding: 0, dp(4)
-                    MDFlatButton:
-                        text: "Pengaturan"
-                        icon: "cog-outline"
-                        theme_text_color: "Custom"
-                        text_color: ("#232c7c")
-                        md_bg_color: ("#fff9e1")
-                        halign: "left"
-                        font_name: "OpenSans"
-                        pos_hint:{"center_x": 0.40}
-                        size_hint: 1, None
+                #MDBoxLayout:
+                #    orientation: "horizontal"
+                #    size_hint_y: None
+                #    height: dp(32)
+                #    spacing: dp(8)
+                #    padding: 0, dp(4)
+                #    MDFlatButton:
+                #        text: "Pengaturan"
+                #        icon: "cog-outline"
+                #        theme_text_color: "Custom"
+                #        text_color: ("#232c7c")
+                #        md_bg_color: ("#fff9e1")
+                #        halign: "left"
+                #        font_name: "OpenSans"
+                #        pos_hint:{"center_x": 0.40}
+                #        size_hint: 1, None
 
                 # Baris Tentang Kami
                 MDBoxLayout:
@@ -100,7 +102,11 @@
                         font_name: "OpenSans"
                         pos_hint:{"center_x": 0.43}
                         size_hint: 1, None
-
+                        height: dp(24)
+                        on_release: 
+                            app.wm.current = "beranda"   # tetap di screen Beranda
+                            app.wm.get_screen("beranda").ids.content_manager.current = "about_us"
+                    
                 Widget:
                 # Baris Keluar
                 MDBoxLayout:
@@ -122,15 +128,10 @@
                         on_release: app.logout()
 
         # Area konten kanan (biru) --BISA GANTI SCREEN
-        #MDFloatLayout:
-        #    size_hint_x: 0.82
-        #    pos_hint: {"x": 0.18}
-        #    md_bg_color: 0, 0, 0, 0
-
         MDScreenManager:
             id: content_manager
 
-                # Screen BERANDA (default saat pertama kali)
+            # Screen BERANDA (default saat pertama kali)
             MDScreen:
                 name: "beranda_konten"
                 md_bg_color: 0, 0, 0, 0
@@ -140,7 +141,7 @@
                     padding: dp(240), dp(20), dp(24), dp(24)
                     spacing: dp(24)
                         
-                        #Header (teks putih di biru)
+                    #Header (teks putih di biru)
                     MDBoxLayout:
                         size_hint_y: None
                         height: dp(86)
@@ -165,14 +166,18 @@
 
                         Widget:
 
-                        MDIconButton:
-                            icon: "flag"
-                            theme_text_color: "Custom"
-                            text_color: ("#ffffffff")
-                        MDIconButton:
-                            icon: "account-circle"
-                            theme_text_color: "Custom"
-                            text_color: ("#ffffffff")
+                        Image:
+                            source: "kv/asset/foto/logo sada.jpeg"
+                            size_hint: None, None
+                            size: dp(50), dp(50)
+                            width: dp(50)
+                            pos_hint:{"center_x": 0.70}
+                        Image:
+                            source: "kv/asset/foto/logo unesa.jpeg"
+                            size_hint: None, None
+                            size: dp(50), dp(50)
+                            width: dp(50)
+                            pos_hint:{"center_x": 0.80}
 
                         # Card besar sapaan
                     MDCard:
@@ -236,7 +241,7 @@
                         MDBoxLayout:
                             spacing: dp(24)
 
-                                # Tes Kepribadian
+                            # Tes Kepribadian
                             MDCard:
                                 orientation: "vertical"
                                 size_hint_x: 0.22
@@ -256,10 +261,10 @@
                                         allow_stretch: True
                                         size: dp(80), dp(80)
                                         #pos_hint: {"center_x": 0.5}
-                                        on_release: app.root.current = "quizmbti"
+                                        on_release: app.wm.current = "defmbti"
 
 
-                                # Kenali Minat & Bakat
+                            # Kecerdasan Emosional
                             MDCard:
                                 orientation: "vertical"
                                 size_hint_x: 0.22
@@ -273,35 +278,35 @@
                                     spacing: dp(8)
 
                                     MDIconButton:
-                                        icon: "kv/asset/foto/logo tes minat bakat.png"
+                                        icon: "kv/asset/foto/logo kecerdasan emosional.png"
                                         theme_icon_color: "Custom"
                                         icon_size: "180sp"
                                         size_hint: 1, 1
                                         allow_stretch: True
                                         size: dp(80), dp(80)
                                                 #pos_hint: {"center_x": 0.5}
-                                                #on_release: app.ke_minat_bakat()
+                                        on_release: app.wm.current = "kecerdasan"
 
                             # Tentukan Karir dan Jurusan
-                            MDCard:
-                                orientation: "vertical"
-                                size_hint_x: 0.22
-                                md_bg_color: ("#ffffffff")
-                                radius: [dp(24), dp(24), dp(24), dp(24)]
-                                elevation: 1
-                                padding: dp(4)
+                            #MDCard:
+                            #    orientation: "vertical"
+                            #    size_hint_x: 0.22
+                            #    md_bg_color: ("#ffffffff")
+                            #    radius: [dp(24), dp(24), dp(24), dp(24)]
+                            #    elevation: 1
+                            #    padding: dp(4)
 
-                                MDBoxLayout:
-                                    orientation: "vertical"
-                                    spacing: dp(8)
+                            #    MDBoxLayout:
+                            #        orientation: "vertical"
+                            #        spacing: dp(8)
 
-                                    MDIconButton:
-                                        icon: "kv/asset/foto/logo karir jurusan.png"
-                                        theme_icon_color: "Custom"
-                                        icon_size: "180sp"
-                                        size_hint: 1, 1
-                                        allow_stretch: True
-                                        size: dp(80), dp(80)
+                            #        MDIconButton:
+                            #            icon: "kv/asset/foto/logo karir jurusan.png"
+                            #            theme_icon_color: "Custom"
+                            #            icon_size: "180sp"
+                            #            size_hint: 1, 1
+                            #            allow_stretch: True
+                             #           size: dp(80), dp(80)
                                         #pos_hint: {"center_x": 0.5}
                                         #on_release: app.ke_karir_jurusan()
 
@@ -326,10 +331,125 @@
                                         size_hint: 1, 1
                                         allow_stretch: True
                                         size: dp(80), dp(80)
-                                        #on_release: app.ke_gaya_belajar()
-                            
-            ProfilFormScreen:
-                name: "profil_form"
+                                        on_release: app.root.current = "gayabel"
 
-            ProfilDetailScreen:
-                name: "profil_detail"
+              # ---------- SCREEN TENTANG KAMI ----------
+            MDScreen:
+                name: "about_us"
+                md_bg_color: 0, 0, 0, 0
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    padding: dp(240), dp(4), dp(24), dp(24)
+                    spacing: dp(24)
+
+                    # ======= HEADER + LOGO =======
+                    MDBoxLayout:
+                        size_hint_y: None
+                        height: dp(86)
+                        #spacing: dp(12)
+
+                        MDLabel:
+                            text: "Tentang Kami"
+                            font_size: "35sp"
+                            theme_text_color: "Custom"
+                            text_color: "#ffffffff"
+                            font_name: "LeagueSpartan"
+                            halign: "left"
+                            size_hint_y: None
+                            height: self.texture_size[1]
+
+                        Widget:
+
+                        Image:
+                            source: "kv/asset/foto/logo sada.jpeg"
+                            size_hint: None, None
+                            size: dp(50), dp(50)
+                            width: dp(50)
+                            pos_hint:{"center_x": 0.70}
+                        Image:
+                            source: "kv/asset/foto/logo unesa.jpeg"
+                            size_hint: None, None
+                            size: dp(50), dp(50)
+                            width: dp(50)
+                            pos_hint:{"center_x": 0.80}
+
+                    # ======= DUA KARTU DI BAWAH HEADER =======
+                    MDBoxLayout:
+                        size_hint_y: 0.1        # tinggi relatif area biru
+                        pos_hint: {"y": 0}    # geser naik/turun relatif layar
+                        spacing: dp(24)
+
+                        # ---------- CARD KIRI: TENTANG KAMI ----------
+                        MDCard:
+                            md_bg_color: "#f2e7ff"
+                            radius: [dp(8), dp(8), dp(24), dp(24)]
+                            elevation: 0
+                            size_hint_x: 0.62
+                            size_hint_y: 1
+                            padding: dp(12), dp(12), dp(12), dp(12)
+
+                            MDBoxLayout:
+                                orientation: "vertical"
+                                size_hint: 1, 1
+                                padding: 0
+                                spacing: dp(4)
+
+                                MDLabel:
+                                    text: "PersonaQuest adalah aplikasi pengembangan diri yang dirancang untuk membantu pengguna mengenal potensi dan karakter pribadi mereka secara lebih mendalam. Melalui tiga jenis tes utama — Tes Kepribadian MBTI, Tes Gaya Belajar, dan Tes Kecerdasan Emosional — aplikasi ini memberikan wawasan menyeluruh tentang bagaimana seseorang berpikir, belajar, dan berinteraksi dengan lingkungan sekitarnya.\n\nPersonaQuest dikembangkan dengan tujuan mendukung proses refleksi diri serta membantu pengguna menemukan strategi terbaik dalam studi, pekerjaan, maupun kehidupan sehari-hari.\n\nAplikasi ini dibuat oleh tim mahasiswa Sains Data, FMIPA, Universitas Negeri Surabaya:\n1. Ananda Nayla Kinanti Sekartaji (25031554113)\n2. Retno Marlangen (25031554206)\n3. Berty Karin Putriyani Sihotang (25031554160)\n4. Zainatul Khusna Muhtadiyah (25031554016)\n\nKami percaya bahwa setiap individu memiliki keunikan tersendiri. Dengan PersonaQuest, jadikan proses mengenal diri lebih mudah, menyenangkan, dan bermakna."
+                                    font_name: "Glacial"
+                                    font_size: "16sp"
+                                    theme_text_color: "Custom"
+                                    text_color: "#232c7c"
+                                    halign: "left"
+                                    valign: "top"
+                                    text_size: self.width, self.height
+                                    on_size:
+                                        self.texture_update()
+                                    #size_hint_y: None
+                                    #height: self.texture_size[1] 
+
+                        # ---------- CARD KANAN: FITUR APLIKASI ----------
+                        MDCard:
+                            md_bg_color: "#f2e7ff"
+                            radius: [24, 24, 24, 24]
+                            elevation: 0
+                            size_hint_x: 0.38
+                            size_hint_y: 1
+
+                            FloatLayout:
+                                MDBoxLayout:
+                                    orientation: "vertical"
+                                    size_hint: 0.9, None
+                                    height: self.minimum_height
+                                    pos_hint: {"x": 0.05, "top": 0.95}  # geser naik/turun seluruh blok
+                                    spacing: 0
+                                    
+                                    # JUDUL
+                                    MDLabel:
+                                        text: "Fitur Aplikasi"
+                                        font_name: "OpenSans"
+                                        font_size: "25sp"
+                                        theme_text_color: "Custom"
+                                        text_color: "#232c7c"
+                                        size_hint: 0.9, None
+                                        height: self.texture_size[1]
+                                        text_size: self.width, None
+                                        halign: "left"
+                                        valign: "top"
+                                        #pos_hint: {"x": 0.05, "top": 0.95}   # sedikit turun dari tepi atas
+
+                                    # ISI TEKS
+                                    MDLabel:
+                                        text: "1. Tes Kepribadian (MBTI)\n    Fitur ini membantumu menemukan tipe kepribadian berdasarkan pendekatan MBTI (Myers–Briggs Type Indicator).\n\n2. Tes Gaya Belajar\n    Fitur ini dirancang untuk mengetahui gaya belajar yang paling efektif untukmu, seperti Visual, Auditori, atau Kinestetik (VAK).\n\n3. Tes Kecerdasan Emosional\n    Fitur berfungsi untuk mengukur seberapa baik seseorang mengenali, memahami, dan mengelola emosinya sendiri serta emosi orang lain."
+                                        font_name: "Glacial"
+                                        font_size: "16sp"
+                                        theme_text_color: "Custom"
+                                        text_color: "#232c7c"
+                                        size_hint_y: None
+                                        height: self.texture_size[1]
+                                        text_size: self.width, None
+                                        halign: "left"
+                                        valign: "top"
+                                        # y-nya dibuat sedikit di bawah judul
+                                        #pos_hint: {"x": 0.05, "top": 0.65}
